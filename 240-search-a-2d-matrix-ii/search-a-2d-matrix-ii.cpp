@@ -1,22 +1,23 @@
 class Solution {
 public:
     bool searchMatrix(vector<vector<int>>& matrix, int target) {
+
         int m = matrix.size();
         int n = matrix[0].size();
 
-        int row = 0;
-        int col = n - 1;
-        while (row < m && col >= 0) {
+        int start = 0;
+        int end = n - 1;
 
-            if (matrix[row][col] == target) {
+        while(start < m && end >= 0) {
+
+            if(matrix[start][end] == target) {
                 return true;
             }
-            else if (matrix[row][col] > target) {
-                col--;
+            else if(matrix[start][end] > target) {
+                end--;
             }
-
             else {
-                row++;
+                start++;
             }
         }
 
