@@ -2,26 +2,36 @@ class Solution {
 public:
     vector<string> result;
     string temp;
-    
-    void solve(int ind, string digits, unordered_map<char, string> mp){
-        if(ind >= digits.length()){
+
+    void solve(int ind, string digits, unordered_map<char, string>& mp) {
+
+        if(ind >= digits.length()) {
             result.push_back(temp);
             return;
         }
+
         char ch = digits[ind];
+
         string str = mp[ch];
-        for(int i = 0; i< str.length(); i++){
+
+        for(int i = 0; i < str.length(); i++) {
+
             temp.push_back(str[i]);
+
             solve(ind + 1, digits, mp);
+
             temp.pop_back();
         }
     }
+
     vector<string> letterCombinations(string digits) {
-        if(digits.length() == 0){
+
+        if(digits.length() == 0) {
             return {};
         }
-        int ind = 0;
+
         unordered_map<char, string> mp;
+
         mp['2'] = "abc";
         mp['3'] = "def";
         mp['4'] = "ghi";
@@ -31,7 +41,8 @@ public:
         mp['8'] = "tuv";
         mp['9'] = "wxyz";
 
-        solve(ind, digits, mp);
+        solve(0, digits, mp);
+
         return result;
     }
 };
