@@ -3,24 +3,29 @@ public:
     stack<int> st;
     stack<int> minST;
     MinStack() {}
-
+    
     void push(int value) {
         st.push(value);
-        if (minST.empty()) {
+        if(minST.empty()){
             minST.push(value);
-        } else {
+        } else{
             minST.push(min(value, minST.top()));
         }
+        
     }
-
+    
     void pop() {
-        st.pop();
         minST.pop();
+        st.pop();
     }
-
-    int top() { return st.top(); }
-
-    int getMin() { return minST.top(); }
+    
+    int top() {
+        return st.top();
+    }
+    
+    int getMin() {
+        return minST.top();
+    }
 };
 
 /**
