@@ -6,7 +6,7 @@ public:
     
     void push(int value) {
         st.push(value);
-        if(minST.empty()){
+        if(minST.empty() || value < minST.top()){
             minST.push(value);
         } else{
             minST.push(min(value, minST.top()));
